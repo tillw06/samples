@@ -1,0 +1,138 @@
+/* Alles unter .rechnung, damit eine vorhandene Website unverändert bleibt.
+   Farben und Rundung setzt die Seite aus einstellungen.ts. Die Schriftart kommt von der Website. */
+.rechnung {
+  color-scheme: light;
+  --flaeche: #ffffff;
+  --akzent-hell: color-mix(in srgb, var(--akzent) 8%, #ffffff);
+  --rot: #b3261e;
+  --gruen: #1d7a46;
+  max-width: 64rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 5rem;
+  color: var(--tinte); font-size: 1rem; line-height: 1.5; font-weight: 400; text-align: left;
+}
+/* Steht die Überschrift der Vorlage auf der Seite, liegt dahinter der helle Grund in voller Breite, auch auf dunklen Websites */
+.rechnung:has(> h1) { background: var(--grund); box-shadow: 0 0 0 100vmax var(--grund); clip-path: inset(0 -100vmax); }
+.rechnung, .rechnung *, .rechnung *::before, .rechnung *::after { box-sizing: border-box; }
+.rechnung h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; letter-spacing: -.02em; margin: 0; font-weight: 700; color: inherit; }
+.rechnung .einleitung { color: var(--grau); margin: .5rem 0 2rem; max-width: 40rem; }
+.rechnung h2 { font-size: 1.1rem; line-height: 1.3; margin: 0 0 1.1rem; font-weight: 700; color: inherit; }
+.rechnung p { margin: 0; }
+.rechnung small { display: block; color: var(--grau); font-size: .85rem; line-height: 1.4; }
+
+.rechnung form > .alles { border: 0; margin: 0; padding: 0; min-width: 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: calc(var(--radius) * 1.5); }
+.rechnung .alles > section { padding: clamp(1.25rem, 4vw, 2rem); }
+.rechnung .alles > section + section { border-top: 1px solid var(--linie); }
+.rechnung .alles:disabled { opacity: .65; }
+
+.rechnung .raster { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1rem 1rem; align-items: start; }
+.rechnung .feld { min-width: 0; grid-column: span 3; }
+.rechnung .drittel { grid-column: span 2; }
+.rechnung .zweidrittel { grid-column: span 4; }
+.rechnung .voll { grid-column: 1 / -1; }
+.rechnung .feld > label, .rechnung legend { display: block; font-size: .9rem; font-weight: 600; margin: 0 0 .35rem; padding: 0; }
+.rechnung .optional { font-weight: 400; color: var(--grau); }
+.rechnung input:not([type="radio"], [type="checkbox"]), .rechnung select, .rechnung textarea {
+  width: 100%; min-height: 2.75rem; padding: .55rem .75rem; font: inherit; color: inherit;
+  background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius);
+}
+.rechnung textarea { resize: vertical; display: block; }
+.rechnung ::placeholder { color: #767c85; opacity: 1; }
+.rechnung [aria-invalid="true"] { border-color: var(--rot) !important; }
+.rechnung :is(input, select, textarea, button):focus-visible, .rechnung .wahlen label:focus-within { outline: 3px solid color-mix(in srgb, var(--akzent) 45%, transparent); outline-offset: 1px; }
+.rechnung .wahlen input:focus-visible { outline: none; }
+.rechnung .hinweis { color: var(--grau); font-size: .85rem; line-height: 1.4; margin-top: .35rem; }
+.rechnung .warnung { color: #8a4b00; }
+.rechnung .fehler { color: var(--rot); font-size: .88rem; line-height: 1.4; margin-top: .35rem; }
+
+.rechnung .wahlgruppe { border: 0; padding: 0; margin: 0; }
+.rechnung .wahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
+.rechnung .wahlen label, .rechnung .haken { display: flex; gap: .65rem; align-items: flex-start; cursor: pointer; }
+.rechnung .wahlen label { padding: .65rem .8rem; border: 1px solid var(--rand); border-radius: var(--radius); }
+.rechnung .wahlen label[data-an] { border-color: var(--akzent); background: var(--akzent-hell); }
+.rechnung input[type="radio"], .rechnung input[type="checkbox"] { flex: none; width: 1.15rem; height: 1.15rem; margin: .18rem 0 0; accent-color: var(--akzent); }
+
+.rechnung .kurz { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; overflow-wrap: anywhere; }
+
+
+.rechnung .positionen { list-style: none; margin: 0 0 1rem; padding: 0; }
+.rechnung .positionen li { display: grid; gap: .75rem .6rem; align-items: start; padding: 0 0 .9rem; margin: 0 0 .9rem; border-bottom: 1px solid var(--linie); grid-template-columns: minmax(0, 1fr) 5rem 6.25rem 7.75rem 8rem 2.25rem; }
+.rechnung .positionen[data-steuer] li { grid-template-columns: minmax(0, 1fr) 5rem 6.25rem 7.75rem 5.25rem 8rem 2.25rem; }
+.rechnung .positionen .feld { grid-column: auto; }
+.rechnung .betrag { text-align: right; font-variant-numeric: tabular-nums; align-self: start; padding-top: .6rem; white-space: nowrap; }
+.rechnung .betrag span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.rechnung .entfernen { display: grid; place-items: center; width: 2.25rem; height: 2.75rem; border: 0; border-radius: var(--radius); background: none; cursor: pointer; }
+.rechnung .entfernen svg { width: 1rem; height: 1rem; fill: none; stroke: var(--grau); stroke-width: 1.8; stroke-linecap: round; }
+.rechnung .entfernen:hover:not(:disabled) { background: var(--grund); }
+.rechnung .entfernen:disabled { visibility: hidden; }
+@media (min-width: 52.01rem) {
+  /* Beschriftung nur über der ersten Zeile, für Screenreader überall */
+  .rechnung .positionen li:not(:first-child) label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .rechnung .positionen li:first-child :is(.betrag, .entfernen) { margin-top: 1.7rem; }
+}
+
+.rechnung .vorab { margin: -.6rem 0 1.1rem; }
+.rechnung .vorschlaege { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.1rem; }
+.rechnung .positionen.abzuege li { grid-template-columns: minmax(0, 1fr) 10.5rem 9rem 2.25rem; }
+.rechnung .positionen.abzuege[data-steuer] li { grid-template-columns: minmax(0, 1fr) 10.5rem 9rem 5.25rem 2.25rem; }
+
+.rechnung dl { margin: 0; }
+.rechnung dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
+.rechnung dt { color: var(--grau); }
+.rechnung dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.rechnung .summen { max-width: 21rem; margin: 1.25rem 0 0 auto; }
+.rechnung .summen .gesamt { border-top: 1px solid var(--tinte); margin-top: .35rem; padding-top: .6rem; font-size: 1.15rem; font-weight: 700; }
+.rechnung .summen .gesamt dt { color: inherit; }
+.rechnung .uebersicht { max-width: 30rem; margin-bottom: 1.4rem; }
+
+.rechnung button { font: inherit; }
+.rechnung .kurz button { flex: none; }
+.rechnung .haupt { min-height: 3.1rem; padding: .7rem 1.6rem; border: 0; border-radius: var(--radius); background: var(--knopf); color: #fff; font-weight: 600; cursor: pointer; }
+.rechnung .haupt:hover:not(:disabled) { background: color-mix(in srgb, var(--knopf) 88%, #ffffff); }
+.rechnung .haupt:disabled { opacity: .6; cursor: default; }
+.rechnung .still { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--rand); border-radius: var(--radius); background: var(--flaeche); color: inherit; font-weight: 600; cursor: pointer; }
+.rechnung .still:hover:not(:disabled) { background: var(--grund); }
+
+.rechnung .abschluss { margin-top: 1.5rem; display: grid; gap: 1.1rem; justify-items: start; }
+.rechnung .meldung { color: var(--rot); font-weight: 600; }
+.rechnung .status { width: 100%; padding: 1.4rem clamp(1.1rem, 4vw, 2rem); background: var(--flaeche); border: 1px solid var(--linie); border-radius: calc(var(--radius) * 1.5); }
+.rechnung .status[data-ende="ok"] { border-color: var(--gruen); }
+.rechnung .status[data-ende="fehler"] { border-color: var(--rot); }
+.rechnung .status ol { list-style: none; margin: 0; padding: 0; }
+.rechnung .status li { display: flex; gap: .75rem; align-items: baseline; padding: .4rem 0; }
+.rechnung .status p { margin-top: .8rem; max-width: 44rem; }
+.rechnung .schritt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rechnung .stand { color: var(--grau); font-size: .9rem; }
+.rechnung .punkt { flex: none; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--rand); }
+.rechnung [data-stand="laeuft"] .punkt { border-color: var(--akzent); animation: rechnung-puls 1.1s ease-in-out infinite alternate; }
+.rechnung [data-stand="fertig"] .punkt { border-color: var(--gruen); background: var(--gruen); }
+.rechnung [data-stand="fertig"] .stand { color: var(--gruen); }
+.rechnung :is([data-stand="fehler"], [data-stand="unklar"]) .punkt { border-color: var(--rot); background: var(--rot); }
+.rechnung :is([data-stand="fehler"], [data-stand="unklar"]) .stand { color: var(--rot); }
+@keyframes rechnung-puls { to { background: var(--akzent); } }
+
+@media (prefers-reduced-motion: reduce) { .rechnung *, .rechnung *::before { animation: none !important; scroll-behavior: auto !important; } }
+
+@media (max-width: 52rem) {
+  .rechnung .positionen li, .rechnung .positionen[data-steuer] li { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rechnung .positionen .text { grid-column: 1 / -1; }
+  .rechnung .positionen :is(.menge, .einheit) { grid-column: span 3; }
+  .rechnung .positionen .preis { grid-column: span 6; }
+  .rechnung .positionen[data-steuer] .preis { grid-column: span 3; }
+  .rechnung .positionen .satz { grid-column: span 3; }
+  .rechnung .positionen.abzuege li, .rechnung .positionen.abzuege[data-steuer] li { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rechnung .positionen .a-nummer { grid-column: 1 / -1; }
+  .rechnung .positionen :is(.a-datum, .a-betrag) { grid-column: span 3; }
+  .rechnung .positionen .a-satz { grid-column: span 3; }
+  .rechnung .abzuege .entfernen { align-self: end; }
+  .rechnung .betrag { grid-column: span 5; text-align: left; font-weight: 600; }
+  .rechnung .betrag span { position: static; clip-path: none; width: auto; height: auto; font-weight: 400; color: var(--grau); }
+}
+@media (max-width: 36rem) {
+  .rechnung .feld, .rechnung .drittel, .rechnung .zweidrittel { grid-column: 1 / -1; }
+  .rechnung .raster > .drittel:has(+ .zweidrittel) { grid-column: span 2; }
+  .rechnung .raster > .drittel + .zweidrittel { grid-column: span 4; }
+  .rechnung .haupt { width: 100%; }
+}
+
+.rechnung .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.5rem; margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: #E9B44C; color: #1B1D24; border-radius: var(--radius); }
+.rechnung .demo p { flex: 1 1 20rem; }
+.rechnung .falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

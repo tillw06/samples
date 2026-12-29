@@ -1,0 +1,123 @@
+@import './stil.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
+body { background: var(--grund); color: var(--tinte); font-family: var(--schrift-text); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body, main { overflow-x: clip; }
+h1, h2, h3, .titel { font-family: var(--schrift-titel); font-weight: var(--titel-gewicht); letter-spacing: var(--titel-abstand); line-height: var(--titel-zeile); text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+::selection { background: var(--akzent); color: var(--akzent-schrift); }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+[tabindex='-1']:focus { outline: none; }
+
+/* Dunkle und farbige Bereiche: Alles darin nimmt automatisch die passenden Farben */
+.auf-tief { --grund: var(--tief); --flaeche: var(--tief-flaeche); --tinte: var(--tief-schrift); --leise: var(--tief-leise); --linie: var(--tief-linie); --akzent-text: var(--tief-akzent); --feld-linie: var(--tief-leise); background: var(--tief); color: var(--tinte); }
+.auf-akzent { --grund: var(--akzent); --tinte: var(--akzent-schrift); --leise: var(--akzent-schrift); --akzent-text: var(--akzent-schrift); --linie: color-mix(in srgb, var(--akzent-schrift) 35%, transparent); background: var(--akzent); color: var(--tinte); }
+
+.inhalt { width: 100%; max-width: var(--breite); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+.abschnitt { padding-block: clamp(3.1rem, 8vw, 7.5rem); }
+.titel-1 { font-size: clamp(2.7rem, 7.4vw, 6.4rem); }
+.titel-2 { font-size: clamp(2.05rem, 4.7vw, 4rem); }
+.titel-3 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.15; }
+.akzentzeile { display: block; color: var(--akzent-text); font-family: var(--schrift-zier); font-style: var(--zier-stil); font-weight: var(--zier-gewicht); font-size: var(--zier-groesse); }
+
+/* Knöpfe: Form über data-knopf am <html>-Element: weich (Standard), kante, flach */
+.knopf { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 52px; padding: .7rem 1.6rem; border-radius: var(--radius-knopf); background: var(--akzent); color: var(--akzent-schrift); font-weight: 650; line-height: 1.2; text-align: center; transition: transform .3s cubic-bezier(.25,.46,.45,.94), background .25s, box-shadow .15s; }
+.knopf:hover { background: var(--akzent-dunkel); transform: translateY(-2px); }
+.knopf:active { transform: translateY(0) scale(.985); }
+.knopf svg { flex: none; transition: transform .3s; }
+.knopf:hover svg { transform: translateX(3px); }
+.knopf:disabled { background: color-mix(in srgb, var(--tinte) 12%, var(--grund)); color: var(--leise); pointer-events: none; box-shadow: none; }
+.knopf-linie { background: transparent; color: var(--tinte); box-shadow: inset 0 0 0 1.5px currentColor; }
+.knopf-linie:hover { background: var(--tinte); color: var(--grund); }
+.auf-akzent .knopf:not(.knopf-linie) { background: var(--akzent-schrift); color: var(--akzent); }
+[data-knopf='kante'] .knopf:not(.knopf-linie) { box-shadow: 0 4px 0 var(--akzent-dunkel); transition: transform .1s, box-shadow .1s; }
+[data-knopf='kante'] .knopf:not(.knopf-linie):hover { background: var(--akzent); transform: translateY(1px); box-shadow: 0 3px 0 var(--akzent-dunkel); }
+[data-knopf='kante'] .knopf:not(.knopf-linie):active { transform: translateY(4px); box-shadow: 0 0 0 var(--akzent-dunkel); }
+[data-knopf='kante'] .knopf:disabled { box-shadow: none !important; }
+[data-knopf='flach'] .knopf:hover { transform: none; }
+.textlink { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.textlink:hover { text-decoration-thickness: 3px; }
+
+.sprung { position: fixed; left: 1rem; top: -6rem; z-index: 90; padding: .8rem 1.2rem; background: var(--tinte); color: var(--grund); border-radius: var(--radius-feld); font-weight: 650; }
+.sprung:focus { top: 1rem; }
+
+/* Einmalige Animationen. Der Grundzustand ist immer das Endbild, deshalb stimmt die Seite auch ohne Bewegung. */
+@keyframes erscheinen { from { opacity: 0; transform: translateY(6px); } }
+.erscheinen { animation: erscheinen .35s ease-out; }
+.zeichnen { stroke-dasharray: 1; animation: zeichnen var(--dauer, 1.6s) cubic-bezier(.5,0,.2,1) var(--warten, 0s) backwards; }
+@keyframes zeichnen { from { stroke-dashoffset: 1; } }
+.wartet .zeichnen { animation: none; stroke-dashoffset: 1; }
+.wartet .schnur, .wartet .abdruck { animation: none; opacity: 0; }
+/* Schlagschnur: spannen, zupfen, zurückschnellen, blauer Strich bleibt */
+.schnur { opacity: 0; transform: scaleY(.01); transform-origin: 0 470px; animation: schnur 1.7s linear; }
+@keyframes schnur { 0% { opacity: 0; transform: scaleY(.01); } 15%, 40% { opacity: 1; transform: scaleY(.01); animation-timing-function: cubic-bezier(.3,0,.3,1); } 74% { opacity: 1; transform: scaleY(1); animation-timing-function: cubic-bezier(.7,0,1,1); } 82% { transform: scaleY(-.22); } 88% { transform: scaleY(.1); } 94%, 99% { opacity: 1; transform: scaleY(.01); } 100% { opacity: 0; transform: scaleY(.01); } }
+.abdruck { animation: abdruck .12s linear 1.36s backwards; }
+@keyframes abdruck { from { opacity: 0; } }
+
+/* Hausschnitt zum Anklicken */
+.bauteil { cursor: pointer; }
+.bauteil .treffer { fill: transparent; stroke: none; }
+.bauteil:hover .linien { stroke: var(--akzent); }
+.bauteil[data-an] .linien { stroke: var(--akzent); stroke-width: 4; }
+.bauteil[data-an] .voll { fill: var(--lohe); }
+
+/* Hinweis und verstecktes Feld an den Formularen */
+.demo-hinweis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; padding: 1rem 1.2rem; border-radius: var(--radius-feld); background: var(--lohe); color: #1B1D24; }
+.demo-hinweis p { flex: 1 1 18rem; }
+.demo-hinweis button { min-height: 46px; padding: .5rem 1.1rem; border: 1.5px solid currentColor; border-radius: var(--radius-knopf); font-weight: 650; }
+.demo-hinweis button:hover { background: #1B1D24; color: #fff; }
+.falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.haken { display: flex; gap: .8rem; align-items: flex-start; min-height: 44px; cursor: pointer; }
+.haken input { flex: none; width: 1.4rem; height: 1.4rem; margin-top: .15rem; accent-color: var(--akzent); }
+
+/* Formular */
+.formular { display: grid; gap: 1.35rem; }
+.formular-felder { display: grid; gap: 1.35rem 1.1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .formular-felder { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feld-breit { grid-column: 1 / -1; } }
+.feld { display: grid; gap: .45rem; align-content: start; min-width: 0; border: 0; padding: 0; margin: 0; }
+.feld-name { font-weight: 650; font-size: .98rem; padding: 0; }
+.feld-name span { font-weight: 400; color: var(--leise); }
+.feld input:not([type=radio], [type=checkbox], [type=file]), .feld select, .feld textarea { width: 100%; min-height: 50px; padding: .75rem .95rem; font: inherit; font-size: 1rem; color: var(--tinte); background: var(--flaeche); border: 1.5px solid var(--feld-linie); border-radius: var(--radius-feld); }
+.feld textarea { resize: vertical; min-height: 8rem; }
+.feld ::placeholder { color: var(--leise); opacity: 1; }
+.feld [aria-invalid=true] { border-color: #B3261E; box-shadow: 0 0 0 1px #B3261E; }
+.fehler { display: flex; gap: .45rem; align-items: flex-start; font-size: .95rem; font-weight: 600; color: #B3261E; }
+.fehler svg { flex: none; margin-top: .2rem; }
+.auf-tief .fehler { color: #FFB4AB; }
+.auf-tief .feld [aria-invalid=true] { border-color: #FFB4AB; box-shadow: 0 0 0 1px #FFB4AB; }
+.wahl { display: flex; flex-wrap: wrap; gap: .55rem; }
+.wahl label { position: relative; cursor: pointer; }
+.wahl input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.wahl span { display: flex; align-items: center; min-height: 46px; padding: .5rem 1.1rem; font-weight: 600; background: var(--flaeche); border: 1.5px solid var(--feld-linie); border-radius: var(--radius-knopf); transition: background .2s, color .2s, border-color .2s; }
+.wahl label:hover span { border-color: var(--tinte); }
+.wahl input:checked + span { background: var(--tinte); border-color: var(--tinte); color: var(--grund); }
+.wahl input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; }
+.ablage { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.1rem; cursor: pointer; border: 1.5px dashed var(--feld-linie); border-radius: var(--radius-feld); }
+.ablage:focus-within { outline: 3px solid var(--tinte); outline-offset: 3px; }
+
+/* Impressum und Datenschutz */
+.rechtstext { max-width: 46rem; }
+.rechtstext h2 { font-size: 1.4rem; margin: 2.2rem 0 .5rem; }
+.fehlt { padding: .1em .45em; border-radius: 6px; background: #FFE9A8; color: #3A2C00; font-weight: 600; }
+
+/* Seitenübergang (Uebergang.jsx): Die Navigation bleibt stehen, die neue Seite gleitet deckend darüber */
+@keyframes geht-hoch { to { transform: translateY(-14%); } }
+@keyframes kommt-hoch { from { transform: translateY(100%); } }
+@keyframes geht-runter { to { transform: translateY(100%); } }
+@keyframes kommt-runter { from { transform: translateY(-14%); } }
+html[data-uebergang] .navigation { view-transition-name: navigation; }
+html[data-uebergang]::view-transition { pointer-events: none; background: var(--grund); }
+html[data-uebergang]::view-transition-old(root), html[data-uebergang]::view-transition-new(root) { animation-duration: .6s; animation-timing-function: cubic-bezier(.65,0,.35,1); animation-fill-mode: both; mix-blend-mode: normal; }
+html[data-uebergang='vor']::view-transition-old(root) { animation-name: geht-hoch; }
+html[data-uebergang='vor']::view-transition-new(root) { animation-name: kommt-hoch; }
+html[data-uebergang='zurueck']::view-transition-old(root) { animation-name: geht-runter; z-index: 1; }
+html[data-uebergang='zurueck']::view-transition-new(root) { animation-name: kommt-runter; }
+html[data-uebergang]::view-transition-old(navigation), html[data-uebergang]::view-transition-new(navigation) { animation-delay: .35s; animation-duration: .15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

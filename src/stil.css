@@ -1,0 +1,46 @@
+/* Lohbrück Bau: Kalk, Tinte und das Blau einer Schlagschnur. Lohe (Gelb) nur für die Schnur und Hinweise. */
+:root {
+  /* Heller Bereich */
+  --grund: #EFF1EE;
+  --flaeche: #FFFFFF;
+  --tinte: #1B1D24;
+  --leise: #565A66;          /* Nebentext, mindestens 4,5:1 auf --grund */
+  --linie: #D3D7D2;
+  --feld-linie: #7E8490;     /* Rand von Eingabefeldern, mindestens 3:1 */
+
+  /* Akzent: Knöpfe und eine zweite Überschriftenzeile */
+  --akzent: #2438C9;
+  --akzent-dunkel: #17279A;
+  --akzent-schrift: #FFFFFF; /* Schrift auf --akzent */
+  --akzent-text: #2438C9;    /* Akzent als Schrift auf --grund */
+
+  /* Dunkler Bereich (.auf-tief) */
+  --tief: #17184A;
+  --tief-flaeche: #23256B;
+  --tief-schrift: #EFF1EE;
+  --tief-leise: #BFC3DE;
+  --tief-linie: #40438A;
+  --tief-akzent: #E9B44C;
+
+  --lohe: #E9B44C;
+
+  /* Form */
+  --radius-karte: 14px;
+  --radius-feld: 8px;
+  --radius-knopf: 8px;
+  --schatten: 0 18px 50px color-mix(in srgb, var(--tief) 13%, transparent);
+  --breite: 80rem;
+
+  /* Schrift */
+  --schrift-titel: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --schrift-text: 'Instrument Sans Variable', system-ui, sans-serif;
+  --titel-gewicht: 700;
+  --titel-abstand: -.03em;
+  --titel-zeile: 1;
+
+  /* Zweite Zeile großer Überschriften */
+  --schrift-zier: var(--schrift-titel);
+  --zier-stil: normal;
+  --zier-gewicht: 700;
+  --zier-groesse: 1em;
+}

@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.trigger
+.probelauf
+.git
+node_modules
+dist

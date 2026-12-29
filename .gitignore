@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.vercel
+.trigger
+.probelauf
+api/_lib
+*.log

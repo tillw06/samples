@@ -1,0 +1,52 @@
+{
+  "name": "lohbrueck-bau-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-server.mjs && vite",
+    "build": "node scripts/build-server.mjs && vite build",
+    "preview": "vite preview",
+    "build:server": "node scripts/build-server.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "probelauf": "npm run build:server && tsx scripts/probelauf.ts",
+    "test": "npm run build:server && tsx --test tests/schutz.test.ts tests/formulare.test.ts",
+    "google": "tsx rechnung/scripts/google-verbinden.ts",
+    "rechnung:probelauf": "tsx rechnung/scripts/probelauf.ts",
+    "rechnung:test": "tsx --test rechnung/tests/rechnung.test.ts rechnung/tests/pdf.test.ts",
+    "rechnung:tasks": "trigger dev --env-file .env",
+    "rechnung:deploy": "trigger deploy --env-file .env",
+    "rechnung:typecheck": "tsc -p rechnung/tsconfig.json"
+  },
+  "dependencies": {
+    "@composio/core": "^0.36.0",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/instrument-sans": "^5.2.8",
+    "@react-pdf/renderer": "^4.9.2",
+    "@stackforge-eu/factur-x": "^1.8.0",
+    "@trigger.dev/react-hooks": "^4.9.10",
+    "@trigger.dev/sdk": "^4.9.10",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@trigger.dev/build": "^4.9.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
+    "fontkit": "^3.1.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "trigger.dev": "^4.9.10",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

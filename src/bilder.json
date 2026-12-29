@@ -1,0 +1,72 @@
+{
+  "halle": {
+    "w": 1920,
+    "h": 1280,
+    "breiten": [
+      640,
+      1080,
+      1920
+    ],
+    "von": "X F (Unsplash)"
+  },
+  "mauer": {
+    "w": 1280,
+    "h": 1800,
+    "breiten": [
+      640,
+      1080,
+      1280
+    ],
+    "von": "Defrino Maasy (Unsplash)"
+  },
+  "dach": {
+    "w": 1920,
+    "h": 1698,
+    "breiten": [
+      640,
+      1080,
+      1920
+    ],
+    "von": "Declan Sun (Unsplash)"
+  },
+  "putz": {
+    "w": 1920,
+    "h": 1443,
+    "breiten": [
+      640,
+      1080,
+      1920
+    ],
+    "von": "Bashy (Unsplash)"
+  },
+  "treppe": {
+    "w": 1280,
+    "h": 1920,
+    "breiten": [
+      640,
+      1080,
+      1280
+    ],
+    "von": "Alesia Kazantceva (Unsplash)"
+  },
+  "werkstatt": {
+    "w": 1920,
+    "h": 1280,
+    "breiten": [
+      640,
+      1080,
+      1920
+    ],
+    "von": "Barn Images (Unsplash)"
+  },
+  "geruest": {
+    "w": 1920,
+    "h": 1301,
+    "breiten": [
+      640,
+      1080,
+      1920
+    ],
+    "von": "Artists Eyes (Unsplash)"
+  }
+}
