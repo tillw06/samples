@@ -1,5 +1,6 @@
 /* Gemeinsamer Schutz für /api/bewerbung, /api/kontakt und /api/rechnung. */
 import { createHmac } from "node:crypto";
+import { redis } from "../lib/redis";
 
 export const MIN_AUSFUELLZEIT_MS = 3_000;
 export const JE_IP = 5;
@@ -31,18 +32,10 @@ export function pruefeSpam(body: { firma_url?: unknown; ausfuellzeitMs?: unknown
 const speicher = new Map<string, { n: number; bis: number }>();
 
 async function erhoehe(schluessel: string, sekunden: number): Promise<number> {
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-  if (url && token) {
-    const res = await fetch(`${url.replace(/\/$/, "")}/multi-exec`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify([["INCR", schluessel], ["EXPIRE", schluessel, String(sekunden), "NX"]]),
-      signal: AbortSignal.timeout(4_000),
-    });
-    const daten = (await res.json()) as { result?: unknown }[];
-    const n = Array.isArray(daten) ? daten[0]?.result : undefined;
-    if (!res.ok || typeof n !== "number") throw new Error(`Upstash antwortet mit ${res.status}`);
+  const db = redis();
+  if (db) {
+    const [n] = await db.multi().incr(schluessel).expire(schluessel, sekunden, "NX").exec<[number, number]>();
+    if (typeof n !== "number") throw new Error("Unerwartete Antwort von Upstash");
     return n;
   }
   if (process.env.VERCEL) throw new Error("UPSTASH_REDIS_REST_URL oder UPSTASH_REDIS_REST_TOKEN fehlt");

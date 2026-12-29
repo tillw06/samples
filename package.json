@@ -26,6 +26,7 @@
     "@stackforge-eu/factur-x": "^1.8.0",
     "@trigger.dev/react-hooks": "^4.9.10",
     "@trigger.dev/sdk": "^4.9.10",
+    "@upstash/redis": "^1.41.1",
     "gsap": "^3.15.1",
     "lucide-react": "^1.96.0",
     "pdf-lib": "^1.17.1",

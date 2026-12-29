@@ -15,5 +15,5 @@
     "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
-  "include": ["server/**/*", "scripts/**/*.ts", "shared/**/*", "tests/**/*"]
+  "include": ["server/**/*", "lib/**/*", "scripts/**/*.ts", "shared/**/*", "tests/**/*"]
 }
